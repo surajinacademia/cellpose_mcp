@@ -1,6 +1,6 @@
 # Third-party notices
 
-The code in this repository is covered by [LICENSE](LICENSE) (BSD-3-Clause). The images listed below are not; they keep their owners' terms.
+The code in this repository is covered by [LICENSE](LICENSE) (BSD-3-Clause). The images, runtime dependencies, and model weights listed below keep their owners' terms.
 
 ## Cellpose example images
 
@@ -8,9 +8,17 @@ The code in this repository is covered by [LICENSE](LICENSE) (BSD-3-Clause). The
 
 These images are subject to the [HHMI Research Content Terms and Conditions](https://www.cellpose.org/dataset): limited non-commercial, educational, research, and personal use only. They are not licensed under BSD-3-Clause. Cellpose is described in Stringer, C., Wang, T., Michaelos, M., and Pachitariu, M., "Cellpose: a generalist algorithm for cellular segmentation", *Nature Methods* 18, 100–106 (2021).
 
-## Cellpose
+## Cellpose 4 and required dependencies
 
-The server calls [Cellpose](https://github.com/MouseLand/cellpose) at run time and installs it as a dependency under its own license. Some Cellpose models were trained on data with non-commercial terms; check the Cellpose documentation before commercial use.
+- **Cellpose code:** The server calls [Cellpose](https://github.com/MouseLand/cellpose) (`cellpose>=4.3,<5`) at run time and declares it as a Python dependency. The Cellpose source code is licensed under the BSD-3-Clause License (Copyright 2020 Howard Hughes Medical Institute).
+- **Segment Anything (`segment_anything`):** Cellpose 4 installs [Segment Anything](https://github.com/facebookresearch/segment-anything) as a dependency for its `cpsam` and `cpsam_v2` backbones. `segment_anything` is licensed under the Apache License 2.0.
+- **Built-in Cellpose model weights (`cpsam_v2`, `cpsam`, `cpdino`, `cpdino-vitb`):** Pretrained weights are not bundled with `cellpose-mcp`; Cellpose downloads them at run time from [Hugging Face](https://huggingface.co/mouseland/cellpose-sam). Per the Cellpose README, all Cellpose built-in models are trained on data licensed under **CC-BY-NC** (non-commercial), and the Cellpose annotated dataset is CC-BY-NC. Check the Cellpose documentation before commercial use.
+
+## Optional DINOv3 package (`cpdino` and `cpdino-vitb`)
+
+`cellpose-mcp` does **not** bundle, redistribute, or depend on [DINOv3](https://github.com/facebookresearch/dinov3). The `cpdino` and `cpdino-vitb` models are only enabled at run time if you separately install `dinov3` yourself.
+
+`dinov3` is governed by Meta's custom [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md), which is not an OSI open-source license and includes its own acceptance, redistribution, publication-acknowledgment, trade-control, patent-termination, and indemnification terms. Review and accept Meta's license before installing `dinov3`.
 
 ## Walkthrough poster
 

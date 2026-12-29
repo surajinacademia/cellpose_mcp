@@ -1,4 +1,4 @@
-# Publish source + wheel to PyPI when a release tag is pushed (e.g. v0.1.5).
+# Publish source + wheel to PyPI when a release tag is pushed (e.g. v0.2.0).
 #
 # Setup (one-time on https://pypi.org ):
 #   1. Project → Settings → Publishing → "Add a new pending publisher"
@@ -59,8 +59,8 @@ jobs:
           python -m venv .release-venv
           .release-venv/bin/python -m pip install --upgrade pip
           .release-venv/bin/python -m pip install dist/*.whl
-          .release-venv/bin/python -c 'from importlib.metadata import requires; assert "cellpose==3.1.1.2" in requires("cellpose-mcp")'
-          .release-venv/bin/python -c 'from importlib.metadata import version; import cellpose_mcp; assert version("cellpose") == "3.1.1.2"; assert cellpose_mcp.__version__ == version("cellpose-mcp")'
+          .release-venv/bin/python -c 'from importlib.metadata import requires; from packaging.requirements import Requirement; from packaging.specifiers import SpecifierSet; reqs = [Requirement(r) for r in (requires("cellpose-mcp") or []) if Requirement(r).name == "cellpose"]; assert len(reqs) == 1 and reqs[0].specifier == SpecifierSet(">=4.3,<5"), reqs'
+          .release-venv/bin/python -c 'from importlib.metadata import version; from packaging.version import Version; import cellpose_mcp; v = Version(version("cellpose")); assert Version("4.3") <= v < Version("5"), v; assert cellpose_mcp.__version__ == version("cellpose-mcp")'
 
       - uses: actions/upload-artifact@v4
         with:

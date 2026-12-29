@@ -33,7 +33,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[test,dev]"
           python -m pip check
-          python -c 'from importlib.metadata import version; assert version("cellpose") == "3.1.1.2"'
+          python -c 'from importlib.metadata import version; from packaging.version import Version; v = Version(version("cellpose")); assert Version("4.3") <= v < Version("5"), v'
 
       - name: Ruff
         run: ruff check --no-fix src/ tests/
